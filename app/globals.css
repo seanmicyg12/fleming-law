@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy: 15 30 61;
+  --color-gold: 201 169 97;
+  --color-cream: 250 247 242;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream-50 text-navy-900 font-sans antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  @apply bg-gold-300 text-navy-900;
+}
+
+/* Animated underline link */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.link-underline:hover::after { transform: scaleX(1); }
+
+/* Hero gradient — warm champagne-gold */
+.hero-radial {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,169,97,0.45) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 90% 50%, rgba(201,169,97,0.20) 0%, transparent 70%),
+    linear-gradient(160deg, #f7edd8 0%, #faf3e8 50%, #f5e8cc 100%);
+}
+
+/* Gold shimmer text */
+.text-shimmer {
+  background: linear-gradient(110deg, #b8922a 30%, #f0d080 50%, #b8922a 70%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Subtle paper texture overlay — kept for other uses but hero-radial no longer needs it */
+.paper-texture {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(15,30,61,0.015) 0px, rgba(15,30,61,0.015) 1px, transparent 1px, transparent 3px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #faf7f2; }
+::-webkit-scrollbar-thumb { background: #c1cce0; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #94a5c8; }
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Button focus rings */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #c9a961;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Marker / pulse dot */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background: rgba(34,197,94,0.4);
+  animation: ping 2s cubic-bezier(0,0,0.2,1) infinite;
+}
+@keyframes ping {
+  0% { transform: scale(1); opacity: 1; }
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
