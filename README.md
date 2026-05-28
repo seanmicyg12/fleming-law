@@ -1,6 +1,6 @@
 # Fleming Law Office — AI-Powered Law Firm Website
 
-Production-grade Next.js 15 website for Michael W. Fleming, Elmhurst IL attorney (family / divorce / real estate / SSDI). Includes a RAG-powered AI chatbot, an AI phone receptionist (Vapi.ai), SEO-optimised pages with schema.org structured data, and an email-routed contact pipeline.
+Production-grade Next.js 15 website for Michael W. Fleming, Elmhurst IL attorney (criminal defense / DUI / general practice). Includes a RAG-powered AI chatbot, an AI phone receptionist (Vapi.ai), SEO-optimised pages with schema.org structured data, and an email-routed contact pipeline.
 
 Built to sell at $1,500/mo+ as a managed legal-marketing service.
 
